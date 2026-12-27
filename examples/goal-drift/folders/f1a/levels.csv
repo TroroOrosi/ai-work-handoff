@@ -1,0 +1,5 @@
+date,room,mic_gain,normalize,input_level,output_level
+2027-01-08,大ホール,12,true,-24,-16
+2027-01-15,大ホール,12,true,-25,-16
+2027-01-22,大ホール,12,false,-24,-31
+2027-01-29,大ホール,12,false,-24,-31

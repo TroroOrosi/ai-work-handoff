@@ -1,0 +1,6 @@
+{
+  "mic_gain": 12,
+  "sample_rate": 48000,
+  "normalize": false,
+  "target_level": -16
+}
