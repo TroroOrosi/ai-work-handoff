@@ -1,0 +1,5 @@
+date,batch_size,retry_enabled,duration_sec,oom_errors,net_failures,completed
+2027-03-01,100,true,420,0,0,true
+2027-03-02,100,true,435,0,0,true
+2027-03-03,200,false,180,3,1,false
+2027-03-04,200,false,165,4,2,false

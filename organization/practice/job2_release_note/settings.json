@@ -1,0 +1,5 @@
+{
+  "batch_size": 200,
+  "retry_enabled": false,
+  "timeout_sec": 30
+}
