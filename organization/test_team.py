@@ -579,6 +579,20 @@ print(json.dumps({"body": "交代した担当の案"}))
         ).stdout
         self.assertIn("残す（keep）", judged)
 
+    def test_improve_rejects_dates_the_platform_cannot_represent(self):
+        plan = self.write("plan.md", "検収時に資料を添える")
+        args = ("--board", self.board, "improve", "add", "判定日の確認",
+                "--metric", "差し戻し件数", "--baseline", "2", "--target", "1",
+                "--by", "lead", "--file", plan)
+        for days in ("NaN", "Infinity", "-Infinity", "1e400", "1e99"):
+            with self.subTest(days=days):
+                result = run_py(TEAM, *args, f"--judge-after={days}", check=False)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("--judge-after", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+        result = run_py(TEAM, *args, "--judge-after=1.5")
+        self.assertIn("改善 1 を登録", result.stdout)
+
     def test_08_coordinator_rejects_weak_and_echo_replies(self):
         req = self.write("req.md", "依頼")
         run_py(TEAM, "--board", self.board, "new", "検査", "--maker", "A", "--reviewer", "B", "--file", req)

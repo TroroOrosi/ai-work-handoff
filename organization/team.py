@@ -428,6 +428,10 @@ def watch_list(db, args):
 def improve_add(db, args):
     now = time.time()
     judge_at = now + args.judge_after * 86400.0
+    try:
+        due = datetime.fromtimestamp(judge_at, timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    except (ValueError, OverflowError, OSError):
+        raise Refused("--judge-after には、この環境で判定日に変換できる日数を指定してください。") from None
     plan = read_file(args.file)
     pending = db.execute("SELECT count(*) FROM improvements WHERE verdict='pending'").fetchone()[0]
     cur = db.execute(
@@ -435,7 +439,6 @@ def improve_add(db, args):
         "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
         (args.title, args.metric, args.baseline, args.target, plan, args.by, now, judge_at),
     )
-    due = datetime.fromtimestamp(judge_at, timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     warn = "（注意：判定待ちが3件を超えています。既存の判定を先に済ませてください）" if pending >= 3 else ""
     return f"改善 {cur.lastrowid} を登録しました（判定予定: {due}）。{warn}"
 

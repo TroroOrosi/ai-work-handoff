@@ -138,3 +138,13 @@ python organization/team.py --board two-roles.sqlite3 overview
 - 呼び出し回数はUTC日ごとに台帳へ記録され、失敗時も上限に数えます。原因は `--diagnostics` の控えで確認します。
 - 実行中に別担当が同じ仕事を更新した場合は、後から届いた結果を採用せず最新の版を開き直します。
 - 次の仕事へ渡す技は、検収済みの実物で実際に効いた条件と避ける条件を確認してから `team.py learn` で記録します。
+
+### 同じ段階で待ち時間も考慮する
+
+実行前に、台帳の候補をすべて担当が扱ってよいか確かめます。番号を指定する `--job` を外し、次のように `--weighted-wait` を付けます。
+
+```text
+python organization/coordinator.py --board two-roles.sqlite3 --agents agents.json --weighted-wait
+```
+
+検収待ち・条件決め・制作または修正の順は保ちます。同じ段階では、優先度と待ち時間の積が大きい仕事から担当の空きを確かめます。待ち時間は最後の更新と直近の試行開始のうち新しい方から数え、更新時刻が不明な旧い仕事は0分とします。次の起動で `--weighted-wait` を外すと、通常の順に戻ります。[待ち時間の例](README.md#急ぎの仕事が続き前からの依頼が残るとき)
